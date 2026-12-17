@@ -1,0 +1,7 @@
+cyclistic:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: cyclistic.duckdb
+      threads: 4

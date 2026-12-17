@@ -1,0 +1,52 @@
+version: 2
+
+models:
+  - name: stg_trips
+    description: "Viajes de Divvy de 2020 a 2026 (estructura nueva), limpios, un registro por viaje."
+    columns:
+      - name: ride_id
+        description: "Identificador único del viaje."
+        data_tests:
+          - unique
+          - not_null
+      - name: rideable_type
+        description: "Tipo de bicicleta."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["classic_bike", "electric_bike", "docked_bike"]
+      - name: started_at
+        description: "Fecha y hora de inicio del viaje."
+        data_tests:
+          - not_null
+      - name: user_type
+        description: "Tipo de usuario: member o casual."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["member", "casual"]
+      - name: source_file
+        description: "Archivo CSV de origen del viaje."
+
+  - name: stg_trips_2019_q1
+    description: "Viajes del primer trimestre de 2019 (estructura antigua), traducidos al formato nuevo."
+    columns:
+      - name: ride_id
+        description: "Identificador único del viaje (trip_id original)."
+        data_tests:
+          - unique
+          - not_null
+      - name: started_at
+        description: "Fecha y hora de inicio del viaje."
+        data_tests:
+          - not_null
+      - name: user_type
+        description: "Tipo de usuario: member (Subscriber) o casual (Customer)."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["member", "casual"]
+      - name: source_file
+        description: "Archivo CSV de origen del viaje."

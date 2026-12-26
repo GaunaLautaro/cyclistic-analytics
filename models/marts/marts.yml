@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: fct_trips
+    description: "Viajes válidos (entre 60 segundos y 24 horas) del primer trimestre de 2019 a 2026, un registro por viaje."
+    columns:
+      - name: ride_id
+        data_tests:
+          - unique
+          - not_null
+      - name: user_type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["member", "casual"]
+
+  - name: mart_user_summary_by_year
+    description: "Viajes, duración media y mediana, y porcentaje de viajes por año y tipo de usuario."
+    columns:
+      - name: total_rides
+        data_tests:
+          - not_null
+
+  - name: mart_weekday_profile
+    description: "Viajes y duración media por año, tipo de usuario y día de la semana."
+    columns:
+      - name: total_rides
+        data_tests:
+          - not_null
